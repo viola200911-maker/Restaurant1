@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Кошик{% endblock %}
+
+{% block content %}
+
+<h1>Ваш кошик</h1>
+<div class="decor-line"></div>
+
+{% if not cart_items %}
+<p>Кошик порожній.</p>
+{% else %}
+
+<table class="table">
+    <tr>
+        <th>Страва</th>
+        <th>Кількість</th>
+        <th>Ціна</th>
+        <th></th>
+    </tr>
+
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.dish.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.dish.price * item.quantity }} грн</td>
+        <td>
+            <form method="POST" action="{{ url_for('add_to_cart', dish_id=item.dish.id, qty=1) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-info btn-sm">+</button>
+            </form>
+        </td>
+        <td>
+            <form method="POST" action="{{ url_for('delete', dish_id=item.dish.id, qty=-1) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-info btn-sm">-</button>
+            </form>
+        </td>
+        <td>
+            <form method="POST" action="{{ url_for('remove_from_cart', dish_id=item.dish.id) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">X</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('checkout') }}" class="btn btn-custom">Оформити замовлення</a>
+
+{% endif %}
+
+{% endblock %}

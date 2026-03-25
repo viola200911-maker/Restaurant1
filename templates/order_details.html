@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Замовлення №{{ order.id }}{% endblock %}
+
+{% block content %}
+
+<h1>Замовлення №{{ order.id }}</h1>
+<div class="decor-line"></div>
+
+<ul>
+    {% for item in order.dishes %}
+    <li>{{ item.dish.name }} — {{ item.quantity }} шт.</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('orders') }}" class="btn btn-custom">Назад</a>
+
+{% endblock %}
